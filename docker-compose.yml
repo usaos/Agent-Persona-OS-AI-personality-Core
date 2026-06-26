@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  persona-core:
+    build: .
+    container_name: agent-persona-os-core
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./persona_data:/app/persona_data
+    restart: unless-stopped
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - PERSONA_AUTH_ENABLED=${PERSONA_AUTH_ENABLED:-false}
+      - PERSONA_WEB_TOKEN=${PERSONA_WEB_TOKEN:-}
